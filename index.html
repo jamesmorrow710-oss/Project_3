@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Timed Typing Test App</title>
-    <script src="script.js" async></script>
+    <script src="script.js" defer></script>
     <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700,700i,900,900i" type="text/css" media="all">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -20,7 +20,7 @@
         </article><!-- .intro -->
         <section class="test-area">
             <div id="origin-text">
-                <p>The text to test.</p>
+                <p>The quick brown fox jumps over the lazy dog.</p>
             </div><!-- #origin-text -->
 
             <div class="test-wrapper">
@@ -31,9 +31,17 @@
                 <section id="clock">
                     <div class="timer">00:00:00</div>
                 </section>
-
+                <section id="statistics">
+                    <div class="errors">Errors: <span id="error-count">0</span></div>
+                    <div>WPM: <span id="wpm">0</span></div>
+                </section>
                 <button id="reset">Start over</button>
             </div><!-- .meta -->
+            <section>
+                <h2>Top Three Fastest Times</h2>
+                <p id="no-scores">Complete a test to record your first time.</p>
+                <ol id="top-scores"></ol>
+            </section>
         </section><!-- .test-area -->
     </main>
 

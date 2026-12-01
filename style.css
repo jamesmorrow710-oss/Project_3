@@ -141,6 +141,9 @@ body {
     border: 10px solid grey;
     border-radius: 10px;
 }
+#test-area {
+    background-color: white;
+}
 
 #origin-text {
     margin: 1em 0;
