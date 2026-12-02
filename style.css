@@ -119,6 +119,22 @@ body {
     text-align: center;
 }
 
+#theme-toggle {
+    display: block;
+    margin: 0 auto;
+    padding: .35em .75em;
+    border: 1px solid currentColor;
+    border-radius: .35em;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+#theme-toggle[aria-pressed="true"] {
+    background-color: #e8eef6;
+    color: #121923;
+}
+
 .intro {
     padding: 2em 2em;
     color: #ffffff;
@@ -143,6 +159,19 @@ body {
 }
 #test-area {
     background-color: white;
+}
+
+/* JavaScript sets data-feedback as the user types. Each theme supplies its own colors. */
+#test-area[data-feedback="matching"] {
+    background-color: lightblue;
+}
+
+#test-area[data-feedback="mistake"] {
+    background-color: orange;
+}
+
+#test-area[data-feedback="complete"] {
+    background-color: lightgreen;
 }
 
 #origin-text {
@@ -188,4 +217,47 @@ body {
 #reset:hover {
     color: white;
     background-color: #E95D0F;
+}
+
+/* These rules apply when the toggle adds dark-mode to the body. */
+body.dark-mode {
+    color-scheme: dark;
+    background-color: #121923;
+    color: #e8eef6;
+}
+
+.dark-mode .intro {
+    background-color: #21544f;
+}
+
+.dark-mode #origin-text,
+.dark-mode #test-area {
+    background-color: #243244;
+}
+
+.dark-mode #test-area {
+    color: inherit;
+}
+
+.dark-mode #test-area[data-feedback="matching"] {
+    background-color: #1e4366;
+}
+
+.dark-mode #test-area[data-feedback="mistake"] {
+    background-color: #653921;
+}
+
+.dark-mode #test-area[data-feedback="complete"] {
+    background-color: #22513a;
+}
+
+.dark-mode #reset {
+    background-color: #243244;
+    color: #ffaa75;
+    border-color: #ffaa75;
+}
+
+.dark-mode #reset:hover {
+    background-color: #ffaa75;
+    color: #121923;
 }

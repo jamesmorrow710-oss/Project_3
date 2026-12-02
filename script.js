@@ -2,10 +2,11 @@ const testWrapper = document.querySelector(".test-wrapper");
 const testArea = document.querySelector("#test-area");
 let originText = document.querySelector("#origin-text p").innerHTML;
 const resetButton = document.querySelector("#reset");
+const themeToggle = document.querySelector("#theme-toggle");
 const theTimer = document.querySelector(".timer");
 const errorCount = document.querySelector("#error-count");
 const wpm = document.querySelector("#wpm");
-const scoreList = document.querySelector("#top-scores");
+const scoreList = document.querySelector("#top-scores"); // The ordered list in index.html.
 const noScores = document.querySelector("#no-scores");
 const scoreKey = "typingTopTimes";
 let topTimes = [];
@@ -21,11 +22,15 @@ try {
 }
 
 function displayScores() {
+  // Clear the old list items before rebuilding the rankings.
   scoreList.textContent = "";
   noScores.hidden = topTimes.length > 0;
   for (const time of topTimes) {
+    // Create one <li> for this score in memory.
     const item = document.createElement("li");
+    // Convert milliseconds to seconds and give the item its visible text.
     item.textContent = `${(time / 1000).toFixed(2)} seconds`;
+    // Insert the item into the <ol>. The browser numbers it automatically.
     scoreList.appendChild(item);
   }
 }
@@ -39,10 +44,10 @@ function saveScore(elapsedMs) {
   } catch (error) {
     console.warn("Could not save typing times.", error);
   }
-  displayScores();
+  displayScores(); // Rebuild the list after saving a completed attempt.
 }
 
-displayScores();
+displayScores(); // Build the list from saved scores when the page loads.
 
 let originTextArray = ["The quick brown fox jumps over the lazy dog.", "Pack my box with five dozen liquor jugs.", "How vexingly quick daft zebras jump!", "Bright vixens jump; dozy fowl quack.", "Sphinx of black quartz, judge my vow."];
 // Add leading zero to numbers 9 or below (purely for aesthetics):
@@ -74,7 +79,7 @@ function spellCheck() {
 
   if (textEntered == originText) {
     testWrapper.style.borderColor = "green";
-    testArea.style.backgroundColor = "lightgreen"; // Change background color to light green when typing is complete
+    testArea.dataset.feedback = "complete";
     if (timerRunning) {
       const elapsedMs = performance.now() - startTime;
       clearInterval(timerInterval);
@@ -85,10 +90,10 @@ function spellCheck() {
   } else {
     if (textEntered == originTextMatch) {
       testWrapper.style.borderColor = "blue";
-      testArea.style.backgroundColor = "lightblue"; // Change background color to light blue when typing correctly
+      testArea.dataset.feedback = "matching";
     } else {
       testWrapper.style.borderColor = "red";
-      testArea.style.backgroundColor = "orange"; // Change background color to orange when typing incorrectly
+      testArea.dataset.feedback = "mistake";
     }
   }
 }
@@ -128,7 +133,7 @@ function resetEverything() {
   startTime = null; // Reset start time
   // Reset border color to default (optional)
   testWrapper.style.borderColor = "grey";
-  testArea.style.backgroundColor = "white"; // Reset background color to white
+  delete testArea.dataset.feedback; // Let the active theme supply the default background.
   //Pick a new random text from the originText array
     const randomIndex = Math.floor(Math.random() * originTextArray.length);
     const randomText = originTextArray[randomIndex];
@@ -147,3 +152,11 @@ testArea.addEventListener("input", function() {
     trackErrors();
 });
 resetButton.addEventListener("click", () => resetEverything());
+
+themeToggle.addEventListener("click", () => {
+  // Adding or removing this class switches the colors defined in style.css.
+  const darkModeOn = document.body.classList.toggle("dark-mode");
+
+  // toggle() returns true when the class is present. Share that state with assistive technology.
+  themeToggle.setAttribute("aria-pressed", String(darkModeOn));
+});
